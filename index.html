@@ -1,50 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Write Attendance</title>
+    <meta name="theme-color" content="#6B1424">
+    <title>Write Attendance — Smart Attendance System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Login Section -->
-    <div id="login-section" class="container">
-        <h2>Institution Login</h2>
-        <input type="text" id="inst-id" placeholder="Institution ID (try: admin)">
-        <input type="password" id="inst-pass" placeholder="Password (try: 1234)">
-        <button onclick="login()">Login</button>
-        <p id="login-error" class="error"></p>
-    </div>
-
-    <!-- Dashboard Section (Hidden initially) -->
-    <div id="dashboard-section" class="container hidden">
-        <header>
-            <h2>Write Attendance</h2>
-            <p id="datetime"></p>
-            <button class="logout-btn" onclick="logout()">Logout</button>
+    <div class="app-wrapper">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="brand-box">
+                <span class="badge-offline" id="net-status">Offline Ready</span>
+                <h1>Write Attendance</h1>
+                <p class="subtitle">Multi-Class &amp; Multi-Subject Attendance Manager</p>
+            </div>
+            <div class="meta-box">
+                <div id="live-datetime" class="datetime-text">Loading Date &amp; Time...</div>
+                <button id="logout-btn" class="btn btn-outline-light hidden" onclick="logout()">Logout</button>
+            </div>
         </header>
 
-        <div class="card">
-            <h3>Add New Student</h3>
-            <div class="input-group">
-                <input type="text" id="std-id" placeholder="Student ID">
-                <input type="text" id="std-name" placeholder="Student Name">
-                <input type="text" id="std-phone" placeholder="Phone Number">
-                <button onclick="addStudent()">Add Student</button>
+        <!-- Auth Section: First-Time 4-Digit PIN Setup or Login -->
+        <main id="auth-section" class="auth-container">
+            <!-- Setup 4-Digit Password Card -->
+            <section id="setup-pin-card" class="card hidden">
+                <div class="card-header">
+                    <h2>Set 4-Digit Access PIN</h2>
+                    <p>প্রথমবার ব্যবহারের জন্য ৪ সংখ্যার (0–9) পাসওয়ার্ড সেট করুন। এটি ডিভাইসে সেভ থাকবে।</p>
+                </div>
+                <div class="form-group">
+                    <label for="inst-name-setup">Institution Name (Optional)</label>
+                    <input type="text" id="inst-name-setup" placeholder="e.g., Hooghly Model Academy">
+                </div>
+                <div class="form-group">
+                    <label for="new-pin">4-Digit Numeric PIN</label>
+                    <input type="password" id="new-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="•••• (4 digits)">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-pin">Confirm 4-Digit PIN</label>
+                    <input type="password" id="confirm-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="•••• (Confirm PIN)">
+                </div>
+                <button class="btn btn-maroon" onclick="setupPin()">Save &amp; Continue</button>
+                <p id="setup-error" class="error-msg"></p>
+            </section>
+
+            <!-- Login with 4-Digit PIN Card -->
+            <section id="login-pin-card" class="card hidden">
+                <div class="card-header">
+                    <h2 id="login-inst-title">Institution Login</h2>
+                    <p>আপনার সেট করা ৪ সংখ্যার পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+                </div>
+                <div class="form-group">
+                    <label for="login-pin">Enter 4-Digit PIN</label>
+                    <input type="password" id="login-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••">
+                </div>
+                <button class="btn btn-maroon" onclick="loginWithPin()">Unlock Dashboard</button>
+                <p id="login-error" class="error-msg"></p>
+
+                <div class="reset-box">
+                    <button type="button" class="link-btn" onclick="toggleResetPin()">Reset 4-Digit PIN?</button>
+                    <div id="reset-pin-panel" class="reset-panel hidden">
+                        <p class="small-note">নতুন ৪ সংখ্যার পাসওয়ার্ড সেট করলে বর্তমান PIN বদলে যাবে (স্টুডেন্ট ও ক্লাস ডেটা সুরক্ষিত থাকবে):</p>
+                        <input type="password" id="reset-new-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="New 4-digit PIN">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="resetPin()">Update PIN</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Main Dashboard -->
+        <main id="dashboard-section" class="dashboard hidden">
+            <!-- Class & Subject Selector Bar -->
+            <section class="card selector-card">
+                <div class="selector-grid">
+                    <div class="form-group">
+                        <label for="active-class-select">Select Class</label>
+                        <select id="active-class-select" onchange="onClassChange()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="active-subject-select">Select Subject</label>
+                        <select id="active-subject-select" onchange="onSubjectChange()"></select>
+                    </div>
+                    <div class="stats-pill-box">
+                        <div class="stat-pill">
+                            <span class="stat-label">Students</span>
+                            <strong id="stat-total-students">0</strong>
+                        </div>
+                        <div class="stat-pill danger-pill">
+                            <span class="stat-label">&lt; 75% Alert</span>
+                            <strong id="stat-below-75">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Classes & Subjects + Add Student -->
+            <div class="grid-two-col">
+                <!-- Class & Subject Manager -->
+                <section class="card">
+                    <div class="card-header">
+                        <h3>Classes &amp; Subjects</h3>
+                        <p>একাধিক ক্লাস ও প্রতি ক্লাসের একাধিক বিষয় যুক্ত করুন।</p>
+                    </div>
+
+                    <div class="sub-block">
+                        <h4>Add New Class</h4>
+                        <div class="inline-row">
+                            <input type="text" id="new-class-name" placeholder="e.g., Class 10 A / BCA 3rd Sem">
+                            <button class="btn btn-dark" onclick="addClass()">Add Class</button>
+                        </div>
+                    </div>
+
+                    <div class="sub-block">
+                        <h4>Add Subject to Selected Class</h4>
+                        <div class="inline-row">
+                            <input type="text" id="new-subject-name" placeholder="e.g., Mathematics, OS, DBMS">
+                            <button class="btn btn-maroon" onclick="addSubject()">Add Subject</button>
+                        </div>
+                    </div>
+
+                    <div id="class-overview-list" class="overview-list"></div>
+                </section>
+
+                <!-- Add Student Form -->
+                <section class="card">
+                    <div class="card-header">
+                        <h3>Add Student</h3>
+                        <p>সিলেক্টেড ক্লাসে স্টুডেন্টের নাম, আইডি ও নম্বর যুক্ত করুন।</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="std-id">Student ID / Roll</label>
+                        <input type="text" id="std-id" placeholder="e.g., STU-101">
+                    </div>
+                    <div class="form-group">
+                        <label for="std-name">Student Name</label>
+                        <input type="text" id="std-name" placeholder="e.g., Ananya Roy">
+                    </div>
+                    <div class="form-group">
+                        <label for="std-phone">Contact Number</label>
+                        <input type="tel" id="std-phone" placeholder="e.g., 9876543210">
+                    </div>
+                    <button class="btn btn-maroon" onclick="addStudent()">Add to Current Class</button>
+                    <p id="student-msg" class="info-msg"></p>
+                </section>
             </div>
-        </div>
 
-        <div class="card">
-            <h3>Mark Attendance</h3>
-            <button class="action-btn" onclick="markAllAttendance()">Submit Today's Attendance</button>
-            <div id="students-list"></div>
-        </div>
+            <!-- Mark Attendance Section -->
+            <section class="card">
+                <div class="section-top-bar">
+                    <div>
+                        <h3 id="attendance-heading">Mark Attendance</h3>
+                        <p id="attendance-subtext">ক্লাস ও বিষয় অনুযায়ী উপস্থিতি চিহ্নিত করে সংরক্ষণ করুন।</p>
+                    </div>
+                    <div class="bulk-actions">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="toggleAllCheckboxes(true)">All Present</button>
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="toggleAllCheckboxes(false)">All Absent</button>
+                        <button type="button" class="btn btn-maroon" onclick="saveAttendance()">Save Attendance</button>
+                    </div>
+                </div>
 
-        <div class="card">
-            <h3>Attendance Shortlist (< 75%)</h3>
-            <button class="action-btn danger" onclick="showShortlist()">Generate Shortlist</button>
-            <div id="shortlist-result"></div>
-        </div>
+                <div id="students-attendance-list" class="attendance-list"></div>
+
+                <div class="history-box">
+                    <h4>Recent Session Logs (Selected Class &amp; Subject)</h4>
+                    <div id="session-logs" class="logs-list"></div>
+                </div>
+            </section>
+
+            <!-- Below 75% Shortlist Section -->
+            <section class="card shortlist-card">
+                <div class="section-top-bar">
+                    <div>
+                        <h3>Below 75% Attendance Shortlist</h3>
+                        <p>সিলেক্টেড ক্লাস ও বিষয়ে যাদের উপস্থিতি ৭৫%-এর নিচে, তাদের তালিকা।</p>
+                    </div>
+                    <button type="button" class="btn btn-maroon" onclick="generateShortlist()">Refresh Shortlist</button>
+                </div>
+                <div id="shortlist-container" class="shortlist-container"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p class="creator-line">
+                    Built by <strong>Moulik Das</strong> &bull;
+                    <a href="mailto:themoulikofficial@gmail.com">themoulikofficial@gmail.com</a>
+                </p>
+                <p class="footer-note">Stored locally on device &bull; Works offline</p>
+            </div>
+        </footer>
     </div>
 
     <script src="app.js"></script>
