@@ -1,0 +1,25 @@
+{
+  "name": "Write Attendance",
+  "short_name": "WriteAttend",
+  "description": "Offline Multi-Class & Multi-Subject Student Attendance Manager with 4-Digit PIN & <75% Shortlist.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#6B1424",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23141414'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='none' stroke='%236B1424' stroke-width='8'/%3E%3Cpath d='M48 64h96v14H48zm0 30h72v14H48zm0 30h54v14H48z' fill='%23FAF6F0'/%3E%3Ccircle cx='138' cy='128' r='26' fill='%236B1424'/%3E%3Cpath d='M127 128l8 8 15-16' fill='none' stroke='%23FAF6F0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='104' fill='%23141414'/%3E%3Crect x='36' y='36' width='440' height='440' rx='78' fill='none' stroke='%236B1424' stroke-width='20'/%3E%3Cpath d='M124 166h264v38H124zm0 78h196v38H124zm0 78h146v38H124z' fill='%23FAF6F0'/%3E%3Ccircle cx='366' cy='342' r='68' fill='%236B1424'/%3E%3Cpath d='M337 342l20 20 40-42' fill='none' stroke='%23FAF6F0' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

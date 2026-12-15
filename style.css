@@ -60,19 +60,10 @@ body {
     gap: 14px;
 }
 
-.brand-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--maroon);
-    color: var(--warm-white);
-    border: 1px solid rgba(250, 246, 240, 0.25);
-    display: grid;
-    place-items: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 0.5px;
+.brand-logo-svg {
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
 }
 
 .brand-title {
@@ -476,7 +467,7 @@ select:focus {
 }
 
 .btn-sm {
-    padding: 6px 10px;
+    padding: 6px 12px;
     font-size: 12px;
 }
 
@@ -504,13 +495,6 @@ select:focus {
 
 .button-row.end-align {
     justify-content: flex-end;
-}
-
-.button-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 14px;
 }
 
 /* Badges */
@@ -703,6 +687,25 @@ select:focus {
     font-size: 13px;
 }
 
+/* Logo Preview Box */
+.logo-preview-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--warm-white);
+    border: 1px solid var(--border-strong);
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.logo-canvas-preview {
+    width: 92px;
+    height: 92px;
+    border-radius: 16px;
+    border: 2px solid var(--maroon);
+    flex-shrink: 0;
+}
+
 .empty-state {
     text-align: center;
     padding: 36px 20px;
@@ -824,5 +827,9 @@ select:focus {
     .context-item:last-child {
         border-bottom: none;
         padding-bottom: 0;
+    }
+    .logo-preview-box {
+        flex-direction: column;
+        text-align: center;
     }
 }

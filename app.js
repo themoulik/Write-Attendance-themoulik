@@ -1,11 +1,12 @@
 const STORAGE_KEY = "write_attendance_v2_data";
+let deferredInstallPrompt = null;
 
 const DEFAULT_STATE = {
     auth: {
         institutionName: "",
-        pin: null // Strict 4-digit numeric string e.g. "1234"
+        pin: null
     },
-    classes: [], // Array of { id, name, section, subjects: [ { id, name, code, students: [], sessions: [] } ] }
+    classes: [],
     activeClassId: null,
     activeSubjectId: null
 };
@@ -72,6 +73,16 @@ function updateClock() {
     }
 }
 
+function updateNetworkStatusBadge() {
+    const badge = document.getElementById("offline-status");
+    if (!badge) return;
+    if (navigator.onLine) {
+        badge.textContent = "● Offline Ready (Online)";
+    } else {
+        badge.textContent = "● Offline Mode Active";
+    }
+}
+
 function setDefaultSessionDateTime() {
     const now = new Date();
     const dateInput = document.getElementById("att-session-date");
@@ -89,7 +100,7 @@ function setDefaultSessionDateTime() {
     }
 }
 
-// Auth Flow (First-time 4-digit PIN setup vs returning PIN login)
+// Auth Flow
 function renderAuthScreen() {
     document.getElementById("auth-section").classList.remove("hidden");
     document.getElementById("dashboard-section").classList.add("hidden");
@@ -213,6 +224,7 @@ function enterDashboard() {
 
     ensureValidActiveSelection();
     setDefaultSessionDateTime();
+    renderLogoCanvas();
     renderAllDashboard();
 }
 
@@ -226,6 +238,8 @@ function switchTab(tabId) {
 
     if (tabId === "shortlist-tab") {
         renderShortlist();
+    } else if (tabId === "settings-tab") {
+        renderLogoCanvas();
     }
 }
 
@@ -680,6 +694,92 @@ function clearAllDeviceData() {
     showToast("All local device data cleared.");
 }
 
+// App Logo Canvas Render & PNG Download
+function renderLogoCanvas() {
+    const canvas = document.getElementById("logo-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const size = canvas.width;
+
+    ctx.clearRect(0, 0, size, size);
+
+    // Black rounded square base
+    ctx.fillStyle = "#141414";
+    roundRect(ctx, 0, 0, size, size, 104);
+    ctx.fill();
+
+    // Maroon inner border
+    ctx.strokeStyle = "#6B1424";
+    ctx.lineWidth = 20;
+    roundRect(ctx, 36, 36, size - 72, size - 72, 78);
+    ctx.stroke();
+
+    // Warm White register bars
+    ctx.fillStyle = "#FAF6F0";
+    roundRect(ctx, 124, 156, 264, 36, 12);
+    ctx.fill();
+    roundRect(ctx, 124, 234, 196, 36, 12);
+    ctx.fill();
+    roundRect(ctx, 124, 312, 146, 36, 12);
+    ctx.fill();
+
+    // Maroon badge circle
+    ctx.fillStyle = "#6B1424";
+    ctx.beginPath();
+    ctx.arc(366, 342, 68, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Warm White checkmark
+    ctx.strokeStyle = "#FAF6F0";
+    ctx.lineWidth = 15;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(337, 342);
+    ctx.lineTo(357, 362);
+    ctx.lineTo(397, 320);
+    ctx.stroke();
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+}
+
+function downloadLogoPNG() {
+    renderLogoCanvas();
+    const canvas = document.getElementById("logo-canvas");
+    if (!canvas) return;
+    const link = document.createElement("a");
+    link.download = "write-attendance-logo-512.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("Write Attendance logo PNG downloaded!");
+}
+
+// PWA Install Prompt
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const installBtn = document.getElementById("install-pwa-btn");
+    if (installBtn) installBtn.classList.remove("hidden");
+});
+
+function installPWA() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+        const installBtn = document.getElementById("install-pwa-btn");
+        if (installBtn) installBtn.classList.add("hidden");
+    });
+}
+
 // Rendering Helpers
 function escapeHtml(str) {
     return String(str || "")
@@ -871,7 +971,20 @@ function renderAttendanceTab() {
     }
 }
 
+// Register Service Worker for Offline PWA Support
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.log("ServiceWorker registration failed:", err);
+        });
+    });
+}
+
+window.addEventListener("online", updateNetworkStatusBadge);
+window.addEventListener("offline", updateNetworkStatusBadge);
+
 // Initialize App
 setInterval(updateClock, 1000);
 updateClock();
+updateNetworkStatusBadge();
 renderAuthScreen();

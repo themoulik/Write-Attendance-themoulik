@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Write Attendance — Institution Attendance Manager</title>
+    <meta name="theme-color" content="#6B1424" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Write Attendance" />
+    <title>Write Attendance — Offline Attendance Manager</title>
+    <link rel="manifest" href="manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,10 +19,17 @@
         <!-- Top Brand Header -->
         <header class="top-bar">
             <div class="brand-block">
-                <div class="brand-badge">WA</div>
+                <!-- Custom App Logo SVG -->
+                <svg class="brand-logo-svg" viewBox="0 0 64 64" width="46" height="46" aria-label="Write Attendance Logo">
+                    <rect width="64" height="64" rx="14" fill="#141414" />
+                    <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#6B1424" stroke-width="2.5" />
+                    <path d="M16 21h32v5H16zm0 10h24v5H16zm0 10h18v5H16z" fill="#FAF6F0" />
+                    <circle cx="46" cy="43" r="9.5" fill="#6B1424" />
+                    <path d="M42.2 43l2.8 2.8 5.2-5.4" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
                 <div>
                     <h1 class="brand-title">Write Attendance</h1>
-                    <p class="brand-subtitle">Offline Multi-Class &amp; Subject Attendance System</p>
+                    <p class="brand-subtitle">Offline PWA • Multi-Class &amp; Subject Attendance</p>
                 </div>
             </div>
 
@@ -26,8 +38,13 @@
                     <span id="live-date" class="date-text">Loading date...</span>
                     <span id="live-time" class="time-text">--:--:--</span>
                 </div>
-                <span id="offline-status" class="status-pill">● Local Device Storage</span>
-                <button id="logout-btn" class="btn btn-outline-light hidden" onclick="logout()">Lock / Logout</button>
+                <span id="offline-status" class="status-pill">● Offline Ready</span>
+                <button id="install-pwa-btn" class="btn btn-maroon btn-sm hidden" onclick="installPWA()">
+                    Install App
+                </button>
+                <button id="logout-btn" class="btn btn-outline-light hidden" onclick="logout()">
+                    Lock / Logout
+                </button>
             </div>
         </header>
 
@@ -42,14 +59,14 @@
                         Create your institution ID and a strict 4-digit numeric password to protect attendance records on this device.
                     </p>
 
-                    <!-- Setup Form (Shown when no 4-digit PIN is set yet) -->
+                    <!-- Setup Form -->
                     <form id="setup-form" onsubmit="handlePinSetup(event)">
                         <div class="form-group">
                             <label for="setup-inst-id">Institution / Department Name or ID</label>
                             <input
                                 type="text"
                                 id="setup-inst-id"
-                                placeholder="e.g., St. Xavier High School / Dept-CS"
+                                placeholder="e.g., Hooghly Academy / Dept-BCA"
                                 required
                             />
                         </div>
@@ -66,7 +83,7 @@
                                 placeholder="••••"
                                 required
                             />
-                            <small class="field-hint">Only 4 digits (0–9) allowed.</small>
+                            <small class="field-hint">Only 4 numeric digits (0–9) allowed.</small>
                         </div>
 
                         <div class="form-group">
@@ -87,7 +104,7 @@
                         <button type="submit" class="btn btn-maroon btn-full">Save 4-Digit PIN &amp; Enter</button>
                     </form>
 
-                    <!-- Login Form (Shown once 4-digit PIN exists) -->
+                    <!-- Login Form -->
                     <form id="login-form" class="hidden" onsubmit="handlePinLogin(event)">
                         <div class="info-banner">
                             <span>Institution:</span>
@@ -137,7 +154,7 @@
                 </div>
                 <div class="context-item">
                     <span class="context-label">Below 75% Alert</span>
-                    <strong id="dash-defaulter-count" class="context-value danger-text">0 Students</strong>
+                    <strong id="dash-defaulter-count" class="context-value danger-text">0 Student(s)</strong>
                 </div>
             </div>
 
@@ -153,7 +170,7 @@
                     3. Below 75% Shortlist
                 </button>
                 <button class="tab-btn" data-tab="settings-tab" onclick="switchTab('settings-tab')">
-                    4. PIN &amp; Backup
+                    4. PIN, Logo &amp; Backup
                 </button>
             </nav>
 
@@ -172,7 +189,7 @@
                                 <input
                                     type="text"
                                     id="new-class-name"
-                                    placeholder="e.g., Class 12 Science, BCA 2nd Year"
+                                    placeholder="e.g., Class 11 Commerce, BCA Sem 4"
                                     required
                                 />
                             </div>
@@ -181,7 +198,7 @@
                                 <input
                                     type="text"
                                     id="new-class-section"
-                                    placeholder="e.g., Section A / Morning Batch"
+                                    placeholder="e.g., Section B / Evening Batch"
                                 />
                             </div>
                             <button type="submit" class="btn btn-maroon">Add Class</button>
@@ -206,7 +223,7 @@
                                 <input
                                     type="text"
                                     id="new-subject-name"
-                                    placeholder="e.g., Physics, Data Structures, Accounts"
+                                    placeholder="e.g., Accountancy, Database Systems"
                                     required
                                 />
                             </div>
@@ -215,7 +232,7 @@
                                 <input
                                     type="text"
                                     id="new-subject-code"
-                                    placeholder="e.g., PHY-102 or CS301"
+                                    placeholder="e.g., ACC-201 or CS402"
                                 />
                             </div>
                             <button type="submit" class="btn btn-dark">Add Subject</button>
@@ -273,15 +290,15 @@
                         <form class="student-form-grid" onsubmit="handleAddStudent(event)">
                             <div class="form-group no-margin">
                                 <label for="std-id">Student ID / Roll</label>
-                                <input type="text" id="std-id" placeholder="e.g., STU-101" required />
+                                <input type="text" id="std-id" placeholder="e.g., STU-201" required />
                             </div>
                             <div class="form-group no-margin">
                                 <label for="std-name">Student Full Name</label>
-                                <input type="text" id="std-name" placeholder="e.g., Ananya Roy" required />
+                                <input type="text" id="std-name" placeholder="e.g., Debjit Sen" required />
                             </div>
                             <div class="form-group no-margin">
                                 <label for="std-phone">Contact Number</label>
-                                <input type="tel" id="std-phone" placeholder="e.g., 9876543210" required />
+                                <input type="tel" id="std-phone" placeholder="e.g., 9830011223" required />
                             </div>
                             <div class="form-group no-margin align-end">
                                 <button type="submit" class="btn btn-maroon btn-full">+ Add Student</button>
@@ -354,7 +371,7 @@
                 </div>
             </div>
 
-            <!-- TAB 4: PIN & Device Storage Settings -->
+            <!-- TAB 4: PIN, App Logo & Device Backup Settings -->
             <div id="settings-tab" class="tab-panel">
                 <div class="two-col-grid">
                     <div class="card">
@@ -395,21 +412,42 @@
 
                     <div class="card">
                         <div class="card-header">
-                            <h3>Device Storage &amp; JSON Backup</h3>
+                            <h3>Write Attendance Logo &amp; PNG Download</h3>
                         </div>
                         <p class="muted-text small-text">
-                            All classes, subjects, students, attendance timestamps, and your 4-digit PIN are stored locally on this device. Export a JSON backup before clearing browser data.
+                            Preview the official Warm White, Maroon &amp; Black app icon or download it as a PNG file for Play Store / app listings.
                         </p>
-                        <div class="button-stack">
-                            <button type="button" class="btn btn-dark" onclick="exportFullBackup()">Export JSON Backup</button>
-                            <label class="btn btn-outline-maroon file-upload-label">
-                                Import JSON Backup
-                                <input type="file" accept=".json" onchange="importFullBackup(event)" hidden />
-                            </label>
-                            <button type="button" class="btn btn-danger-outline" onclick="clearAllDeviceData()">
-                                Wipe All Device Data
-                            </button>
+                        <div class="logo-preview-box">
+                            <canvas id="logo-canvas" width="512" height="512" class="logo-canvas-preview"></canvas>
+                            <div>
+                                <strong>Write Attendance Icon (512×512)</strong>
+                                <p class="muted-text small-text" style="margin:4px 0 10px;">
+                                    Register lines + Maroon checkmark badge on Black &amp; Warm White frame.
+                                </p>
+                                <button type="button" class="btn btn-maroon btn-sm" onclick="downloadLogoPNG()">
+                                    Download Logo PNG
+                                </button>
+                            </div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Offline Device Storage &amp; JSON Backup</h3>
+                    </div>
+                    <p class="muted-text small-text">
+                        All classes, subjects, students, attendance timestamps, and your 4-digit PIN are stored locally on this device. Export a JSON backup before clearing browser data.
+                    </p>
+                    <div class="button-row">
+                        <button type="button" class="btn btn-dark" onclick="exportFullBackup()">Export JSON Backup</button>
+                        <label class="btn btn-outline-maroon file-upload-label">
+                            Import JSON Backup
+                            <input type="file" accept=".json" onchange="importFullBackup(event)" hidden />
+                        </label>
+                        <button type="button" class="btn btn-danger-outline" onclick="clearAllDeviceData()">
+                            Wipe All Device Data
+                        </button>
                     </div>
                 </div>
             </div>
