@@ -65,7 +65,7 @@
                             <input
                                 type="text"
                                 id="setup-inst-id"
-                                placeholder="Institution / Department Name or ID"
+                                placeholder="e.g., ABC School"
                                 required
                             />
                         </div>
@@ -188,7 +188,7 @@
                                 <input
                                     type="text"
                                     id="new-class-name"
-                                    placeholder="Class or Course Name"
+                                    placeholder="e.g., Grade 10, Batch A"
                                     required
                                 />
                             </div>
@@ -197,7 +197,7 @@
                                 <input
                                     type="text"
                                     id="new-class-section"
-                                    placeholder="Section / Batch"
+                                    placeholder="e.g., Section A, Morning Batch"
                                 />
                             </div>
                             <button type="submit" class="btn btn-maroon">Add Class</button>
@@ -222,7 +222,7 @@
                                 <input
                                     type="text"
                                     id="new-subject-name"
-                                    placeholder="Subject Name"
+                                    placeholder="e.g., Mathematics, Science"
                                     required
                                 />
                             </div>
@@ -231,7 +231,7 @@
                                 <input
                                     type="text"
                                     id="new-subject-code"
-                                    placeholder="Subject Code"
+                                    placeholder="e.g., MATH-101"
                                 />
                             </div>
                             <button type="submit" class="btn btn-dark">Add Subject</button>
@@ -289,15 +289,15 @@
                         <form class="student-form-grid" onsubmit="handleAddStudent(event)">
                             <div class="form-group no-margin">
                                 <label for="std-id">Student ID / Roll</label>
-                                <input type="text" id="std-id" placeholder="Student ID / Roll" required />
+                                <input type="text" id="std-id" placeholder="e.g., ABC-101" required />
                             </div>
                             <div class="form-group no-margin">
                                 <label for="std-name">Student Full Name</label>
-                                <input type="text" id="std-name" placeholder="Student Full Name" required />
+                                <input type="text" id="std-name" placeholder="e.g., Rohan Verma" required />
                             </div>
                             <div class="form-group no-margin">
                                 <label for="std-phone">Contact Number</label>
-                                <input type="tel" id="std-phone" placeholder="Contact Number" required />
+                                <input type="tel" id="std-phone" placeholder="e.g., 9876543210" required />
                             </div>
                             <div class="form-group no-margin align-end">
                                 <button type="submit" class="btn btn-maroon btn-full">+ Add Student</button>
@@ -462,7 +462,7 @@
                 <form onsubmit="handleResetPinConfirm(event)">
                     <div class="form-group">
                         <label for="reset-inst-verify">Institution ID</label>
-                        <input type="text" id="reset-inst-verify" placeholder="Institution ID" required />
+                        <input type="text" id="reset-inst-verify" placeholder="e.g., ABC School" required />
                     </div>
                     <div class="form-group">
                         <label for="reset-new-pin">New 4-Digit PIN</label>

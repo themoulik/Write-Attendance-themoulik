@@ -51,7 +51,6 @@ function isFourDigitPin(val) {
     return /^\d{4}$/.test(String(val || "").trim());
 }
 
-// Live Date & Time Clock
 function updateClock() {
     const now = new Date();
     const dateEl = document.getElementById("live-date");
@@ -100,7 +99,6 @@ function setDefaultSessionDateTime() {
     }
 }
 
-// Auth Flow
 function renderAuthScreen() {
     document.getElementById("auth-section").classList.remove("hidden");
     document.getElementById("dashboard-section").classList.add("hidden");
@@ -182,7 +180,6 @@ function logout() {
     showToast("Workspace locked.");
 }
 
-// Reset 4-Digit PIN Modal
 function openResetPinModal() {
     document.getElementById("reset-inst-verify").value = "";
     document.getElementById("reset-new-pin").value = "";
@@ -216,7 +213,6 @@ function handleResetPinConfirm(event) {
     showToast("4-Digit PIN reset successfully!");
 }
 
-// Dashboard & Navigation
 function enterDashboard() {
     document.getElementById("auth-section").classList.add("hidden");
     document.getElementById("dashboard-section").classList.remove("hidden");
@@ -273,7 +269,6 @@ function ensureValidActiveSelection() {
     }
 }
 
-// Classes & Subjects CRUD
 function handleCreateClass(event) {
     event.preventDefault();
     const nameInput = document.getElementById("new-class-name");
@@ -381,7 +376,6 @@ function deleteClass(classId, event) {
     showToast("Class deleted.");
 }
 
-// Students & Attendance
 function handleAddStudent(event) {
     event.preventDefault();
     const subj = getActiveSubject();
@@ -485,7 +479,6 @@ function saveAttendanceSession() {
     showToast(`Attendance saved (${presentCount}/${subj.students.length} present) on ${sessionDate} at ${sessionTime}.`);
 }
 
-// Below 75% Shortlist Logic
 function collectDefaulters(scope) {
     const activeCls = getActiveClass();
     const activeSubj = getActiveSubject();
@@ -613,7 +606,6 @@ function exportShortlistCSV() {
     showToast("Shortlist CSV downloaded.");
 }
 
-// PIN Change & Device Backup/Restore
 function handleChangePin(event) {
     event.preventDefault();
     const currentPin = document.getElementById("current-pin-input").value.trim();
@@ -694,7 +686,6 @@ function clearAllDeviceData() {
     showToast("All local device data cleared.");
 }
 
-// App Logo Canvas Render & PNG Download
 function renderLogoCanvas() {
     const canvas = document.getElementById("logo-canvas");
     if (!canvas) return;
@@ -757,7 +748,6 @@ function downloadLogoPNG() {
     showToast("Write Attendance logo PNG downloaded!");
 }
 
-// PWA Install Prompt
 window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
@@ -775,7 +765,6 @@ function installPWA() {
     });
 }
 
-// Rendering Helpers
 function escapeHtml(str) {
     return String(str || "")
         .replace(/&/g, "&amp;")
@@ -966,7 +955,6 @@ function renderAttendanceTab() {
     }
 }
 
-// Register Service Worker for Offline PWA Support
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch((err) => {
@@ -978,7 +966,6 @@ if ("serviceWorker" in navigator) {
 window.addEventListener("online", updateNetworkStatusBadge);
 window.addEventListener("offline", updateNetworkStatusBadge);
 
-// Initialize App
 setInterval(updateClock, 1000);
 updateClock();
 updateNetworkStatusBadge();
