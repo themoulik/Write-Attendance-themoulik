@@ -19,7 +19,6 @@
         <!-- Top Brand Header -->
         <header class="top-bar">
             <div class="brand-block">
-                <!-- Custom App Logo SVG -->
                 <svg class="brand-logo-svg" viewBox="0 0 64 64" width="46" height="46" aria-label="Write Attendance Logo">
                     <rect width="64" height="64" rx="14" fill="#141414" />
                     <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#6B1424" stroke-width="2.5" />
@@ -56,7 +55,7 @@
                     <span class="eyebrow-tag" id="auth-mode-tag">FIRST-TIME SECURITY SETUP</span>
                     <h2 id="auth-heading">Set Your 4-Digit Access PIN</h2>
                     <p id="auth-description" class="muted-text">
-                        Create your institution ID and a strict 4-digit numeric password to protect attendance records on this device.
+                        Create your institution ID and a 4-digit numeric password to protect attendance records on this device.
                     </p>
 
                     <!-- Setup Form -->
@@ -66,7 +65,7 @@
                             <input
                                 type="text"
                                 id="setup-inst-id"
-                                placeholder="e.g., Hooghly Academy / Dept-BCA"
+                                placeholder="e.g., ABC School"
                                 required
                             />
                         </div>
@@ -108,7 +107,7 @@
                     <form id="login-form" class="hidden" onsubmit="handlePinLogin(event)">
                         <div class="info-banner">
                             <span>Institution:</span>
-                            <strong id="saved-inst-display">—</strong>
+                            <strong id="saved-inst-display">ABC School</strong>
                         </div>
 
                         <div class="form-group">
@@ -142,7 +141,7 @@
             <div class="context-bar card">
                 <div class="context-item">
                     <span class="context-label">Institution</span>
-                    <strong id="dash-inst-name" class="context-value">—</strong>
+                    <strong id="dash-inst-name" class="context-value">ABC School</strong>
                 </div>
                 <div class="context-item">
                     <span class="context-label">Active Class</span>
@@ -189,7 +188,7 @@
                                 <input
                                     type="text"
                                     id="new-class-name"
-                                    placeholder="e.g., Class 11 Commerce, BCA Sem 4"
+                                    placeholder="e.g., Grade 10, BCA Sem 4"
                                     required
                                 />
                             </div>
@@ -198,7 +197,7 @@
                                 <input
                                     type="text"
                                     id="new-class-section"
-                                    placeholder="e.g., Section B / Evening Batch"
+                                    placeholder="e.g., Section A, Morning Batch"
                                 />
                             </div>
                             <button type="submit" class="btn btn-maroon">Add Class</button>
@@ -223,7 +222,7 @@
                                 <input
                                     type="text"
                                     id="new-subject-name"
-                                    placeholder="e.g., Accountancy, Database Systems"
+                                    placeholder="e.g., Mathematics, Computer Science"
                                     required
                                 />
                             </div>
@@ -232,7 +231,7 @@
                                 <input
                                     type="text"
                                     id="new-subject-code"
-                                    placeholder="e.g., ACC-201 or CS402"
+                                    placeholder="e.g., MATH-101, CS402"
                                 />
                             </div>
                             <button type="submit" class="btn btn-dark">Add Subject</button>
@@ -290,15 +289,15 @@
                         <form class="student-form-grid" onsubmit="handleAddStudent(event)">
                             <div class="form-group no-margin">
                                 <label for="std-id">Student ID / Roll</label>
-                                <input type="text" id="std-id" placeholder="e.g., STU-201" required />
+                                <input type="text" id="std-id" placeholder="e.g., ABC-101" required />
                             </div>
                             <div class="form-group no-margin">
                                 <label for="std-name">Student Full Name</label>
-                                <input type="text" id="std-name" placeholder="e.g., Debjit Sen" required />
+                                <input type="text" id="std-name" placeholder="e.g., Rohan Verma" required />
                             </div>
                             <div class="form-group no-margin">
                                 <label for="std-phone">Contact Number</label>
-                                <input type="tel" id="std-phone" placeholder="e.g., 9830011223" required />
+                                <input type="tel" id="std-phone" placeholder="e.g., 9876543210" required />
                             </div>
                             <div class="form-group no-margin align-end">
                                 <button type="submit" class="btn btn-maroon btn-full">+ Add Student</button>
@@ -415,7 +414,7 @@
                             <h3>Write Attendance Logo &amp; PNG Download</h3>
                         </div>
                         <p class="muted-text small-text">
-                            Preview the official Warm White, Maroon &amp; Black app icon or download it as a PNG file for Play Store / app listings.
+                            Preview the Warm White, Maroon &amp; Black app icon or download it as a PNG file.
                         </p>
                         <div class="logo-preview-box">
                             <canvas id="logo-canvas" width="512" height="512" class="logo-canvas-preview"></canvas>
@@ -463,7 +462,7 @@
                 <form onsubmit="handleResetPinConfirm(event)">
                     <div class="form-group">
                         <label for="reset-inst-verify">Institution ID</label>
-                        <input type="text" id="reset-inst-verify" placeholder="Enter exact Institution ID" required />
+                        <input type="text" id="reset-inst-verify" placeholder="e.g., ABC School" required />
                     </div>
                     <div class="form-group">
                         <label for="reset-new-pin">New 4-Digit PIN</label>

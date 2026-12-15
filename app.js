@@ -57,7 +57,7 @@ function updateClock() {
     const dateEl = document.getElementById("live-date");
     const timeEl = document.getElementById("live-time");
     if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString(undefined, {
+        dateEl.textContent = now.toLocaleDateString("en-US", {
             weekday: "short",
             year: "numeric",
             month: "short",
@@ -65,7 +65,7 @@ function updateClock() {
         });
     }
     if (timeEl) {
-        timeEl.textContent = now.toLocaleTimeString(undefined, {
+        timeEl.textContent = now.toLocaleTimeString("en-US", {
             hour: "2-digit",
             minute: "2-digit",
             second: "2-digit"
@@ -77,7 +77,7 @@ function updateNetworkStatusBadge() {
     const badge = document.getElementById("offline-status");
     if (!badge) return;
     if (navigator.onLine) {
-        badge.textContent = "● Offline Ready (Online)";
+        badge.textContent = "● Offline Ready • Online";
     } else {
         badge.textContent = "● Offline Mode Active";
     }
@@ -116,14 +116,14 @@ function renderAuthScreen() {
         tag.textContent = "FIRST-TIME SECURITY SETUP";
         heading.textContent = "Set Your 4-Digit Access PIN";
         desc.textContent =
-            "Create your institution name/ID and set a 4-digit numeric PIN. Everything stays safely on this device.";
+            "Create your institution ID (e.g., ABC School) and set a 4-digit numeric PIN. Everything stays saved on this device.";
         setupForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
     } else {
         tag.textContent = "INSTITUTION LOCKED";
         heading.textContent = "Enter 4-Digit PIN";
         desc.textContent = "Enter your 4-digit numeric password to access classes, subjects, and attendance.";
-        document.getElementById("saved-inst-display").textContent = state.auth.institutionName || "Institution";
+        document.getElementById("saved-inst-display").textContent = state.auth.institutionName || "ABC School";
         document.getElementById("login-pin").value = "";
         document.getElementById("login-error").textContent = "";
         setupForm.classList.add("hidden");
@@ -703,18 +703,15 @@ function renderLogoCanvas() {
 
     ctx.clearRect(0, 0, size, size);
 
-    // Black rounded square base
     ctx.fillStyle = "#141414";
     roundRect(ctx, 0, 0, size, size, 104);
     ctx.fill();
 
-    // Maroon inner border
     ctx.strokeStyle = "#6B1424";
     ctx.lineWidth = 20;
     roundRect(ctx, 36, 36, size - 72, size - 72, 78);
     ctx.stroke();
 
-    // Warm White register bars
     ctx.fillStyle = "#FAF6F0";
     roundRect(ctx, 124, 156, 264, 36, 12);
     ctx.fill();
@@ -723,13 +720,11 @@ function renderLogoCanvas() {
     roundRect(ctx, 124, 312, 146, 36, 12);
     ctx.fill();
 
-    // Maroon badge circle
     ctx.fillStyle = "#6B1424";
     ctx.beginPath();
     ctx.arc(366, 342, 68, 0, Math.PI * 2);
     ctx.fill();
 
-    // Warm White checkmark
     ctx.strokeStyle = "#FAF6F0";
     ctx.lineWidth = 15;
     ctx.lineCap = "round";
@@ -793,7 +788,7 @@ function renderAllDashboard() {
     const cls = getActiveClass();
     const subj = getActiveSubject();
 
-    document.getElementById("dash-inst-name").textContent = state.auth.institutionName || "Institution";
+    document.getElementById("dash-inst-name").textContent = state.auth.institutionName || "ABC School";
     document.getElementById("dash-active-class").textContent = cls
         ? `${cls.name}${cls.section ? ` (${cls.section})` : ""}`
         : "No Class Created";
