@@ -3,7 +3,7 @@
 An offline-first **Multi-Class & Multi-Subject Student Attendance Manager** styled with a Warm White, Deep Maroon, and Black palette.
 
 ## Live Demo & App Link
-- **Live Website (PWA):** [https://themoulik.github.io/Write-Attendance-themoulik/](https://themoulik.github.io/Write-Attendance-themoulik/)[cite: 2]
+- **Live Website (PWA):** [https://themoulik.github.io/Write-Attendance-themoulik/](https://themoulik.github.io/Write-Attendance-themoulik/)
 
 ## Key Features
 - **First-Time 4-Digit Numeric PIN Setup:** Set a custom 4-digit PIN on initial launch, unlock on subsequent visits, or reset/change it anytime.
